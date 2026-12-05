@@ -1,0 +1,18 @@
+module_id: M1
+title: Nivelación Unity + XRI Simulator
+total_points: 10
+criteria:
+  - id: tests_passing
+    description: Todos los tests de estructura del proyecto pasando
+    points: 6
+    automated: true
+  - id: simulator_demo
+    description: Checkpoint B demostrado al ayudante en XR Device Simulator
+    points: 3
+    automated: false
+    evidence_label: validated:demo
+    authorized_reviewer_required: true
+  - id: ai_log
+    description: Archivo ai-log.md presente y no vacío
+    points: 1
+    automated: true

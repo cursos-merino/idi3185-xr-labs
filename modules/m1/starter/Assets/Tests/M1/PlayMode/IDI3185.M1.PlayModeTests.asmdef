@@ -1,0 +1,17 @@
+{
+  "name": "IDI3185.M1.PlayModeTests",
+  "rootNamespace": "IDI3185.M1",
+  "references": [
+    "Unity.XR.CoreUtils",
+    "Unity.XR.Interaction.Toolkit",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

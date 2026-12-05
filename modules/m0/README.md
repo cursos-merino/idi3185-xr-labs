@@ -1,9 +1,9 @@
 # M0 — Desarrollo asistido por IA en XR
 
-**Estado: pendiente de implementación.**
+**Estado: rúbrica aprobada registrada; actividad pendiente de implementación.**
 
 Página del libro: [enunciado](../../docs/preludio/m0-ia-en-xr.md).
 
-Al implementar el módulo se agregarán `acceptance.md`, `starter/`, tests
-EditMode/PlayMode, `rubric.yml` y `run-tests.sh`, según la plantilla del plan del proyecto.
-Esta carpeta todavía no contiene un proyecto Unity ejecutable ni criterios evaluables.
+La [rúbrica](rubric.yml) registra los 10 puntos aprobados para el preludio.
+Faltan el starter, los tests EditMode/PlayMode y `run-tests.sh`.
+Esta carpeta todavía no contiene un proyecto Unity ejecutable ni tests operativos.
