@@ -1,0 +1,177 @@
+name: Tests de módulos Unity
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: module-tests-${{ github.event.pull_request.number }}-${{ github.event.label.name != '' && !startsWith(github.event.label.name, 'module:') && github.run_id || 'tests' }}
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    name: Identificar entrega privada
+    if: >-
+      github.event.repository.private == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'student/') &&
+      (github.event.action != 'labeled' && github.event.action != 'unlabeled' ||
+       startsWith(github.event.label.name, 'module:'))
+    runs-on: ubuntu-latest
+    outputs:
+      project: ${{ steps.module.outputs.project }}
+    steps:
+      - uses: actions/github-script@v7
+        id: module
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const labels = pr.labels.map(value => value.name.toLowerCase()).filter(value => value.startsWith('module:'));
+            if (labels.length !== 1 || labels[0] !== 'module:m1') {
+              throw new Error('El piloto admite exactamente un label module:m1.');
+            }
+            if (!/^student\/[^/]+\/m1$/i.test(pr.head.ref)) {
+              throw new Error('Usa student/<usuario>/m1 para esta entrega.');
+            }
+            core.setOutput('project', 'modules/m1/starter');
+
+  unity:
+    name: M1 EditMode y PlayMode
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UNITY_CI_IMAGE: unityci/editor:ubuntu-6000.3.30f1-base-4
+    concurrency:
+      group: unity-personal-m1
+      cancel-in-progress: false
+    steps:
+      - name: Liberar espacio en el runner temporal de GitHub
+        run: |
+          df -h / /var/lib/docker
+          # These SDKs are preinstalled on this disposable VM and unused by M1.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup /opt/ghc
+          docker image prune --all --force
+          df -h / /var/lib/docker
+          python3 - <<'PYTHON'
+          import shutil
+          minimum = 25 * 1024**3
+          for path in ['/', '/var/lib/docker']:
+              free = shutil.disk_usage(path).free
+              print(f'{path}: {free / 1024**3:.1f} GiB free')
+              if free < minimum:
+                  raise SystemExit('::error::Unity CI necesita al menos 25 GiB libres antes de descargar la imagen.')
+          PYTHON
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Obtener los tests canónicos de la base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .ci-base
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preparar tests y comprobar entrega
+        run: >-
+          python .ci-base/scripts/ci_prepare_m1.py
+          --project modules/m1/starter
+          --canonical-tests .ci-base/modules/m1/tests
+      - name: Comprobar imagen de Unity en el registro
+        run: |
+          echo "Checking $UNITY_CI_IMAGE"
+          if ! docker manifest inspect "$UNITY_CI_IMAGE" > /dev/null; then
+            echo "::error::No se pudo consultar la imagen $UNITY_CI_IMAGE. Revisa su publicación o la conexión al registro. Unity no se ha ejecutado."
+            exit 1
+          fi
+      - name: Comprobar configuración de licencia
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          required = ['UNITY_LICENSE', 'UNITY_EMAIL', 'UNITY_PASSWORD']
+          missing = [name for name in required if not os.environ.get(name)]
+          if missing:
+              raise SystemExit('Configura los secrets de Unity antes de probar CI: ' + ', '.join(missing))
+          print('Unity CI secrets are present.')
+          PYTHON
+      - uses: actions/cache@v4
+        with:
+          path: modules/m1/starter/Library
+          key: M1-Linux-6000.3.30f1-${{ hashFiles('modules/m1/starter/Packages/packages-lock.json') }}-${{ github.event.pull_request.head.sha }}
+          restore-keys: |
+            M1-Linux-6000.3.30f1-${{ hashFiles('modules/m1/starter/Packages/packages-lock.json') }}-
+      # v4.3.2: retain the Docker implementation; v4.4's CLI rejects noCoverageEnabled.
+      - uses: game-ci/unity-test-runner@fa6ced25861c16ef56187828c43f76d00df43a23
+        id: unity
+        continue-on-error: true
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.3.30f1
+          projectPath: modules/m1/starter
+          testMode: All
+          customParameters: -testFilter IDI3185.M1
+          customImage: ${{ env.UNITY_CI_IMAGE }}
+          artifactsPath: test-results/ci-m1
+      - name: Verificar resultados completos
+        if: always() && steps.unity.outcome != 'skipped'
+        env:
+          UNITY_OUTCOME: ${{ steps.unity.outcome }}
+        run: |
+          python .ci-base/scripts/ci_verify_m1_results.py test-results/ci-m1
+          test "$UNITY_OUTCOME" = success
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: M1-resultados-${{ github.event.pull_request.number }}
+          path: test-results/ci-m1
+          if-no-files-found: warn
+          retention-days: 14
+
+  label:
+    name: Registrar resultado de CI
+    needs: [resolve, unity]
+    if: always() && needs.resolve.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          RESOLVE_RESULT: ${{ needs.resolve.result }}
+          UNITY_RESULT: ${{ needs.unity.result }}
+        with:
+          script: |
+            const issue_number = context.payload.pull_request.number;
+            const current = await github.rest.pulls.get({ ...context.repo, pull_number: issue_number });
+            if (current.data.head.sha !== context.payload.pull_request.head.sha) {
+              core.info('La entrega ya tiene otro commit; este resultado no cambia los labels.');
+              return;
+            }
+            const labels = ['tests-passing', 'tests-failing'];
+            for (const name of labels) {
+              try {
+                await github.rest.issues.removeLabel({ ...context.repo, issue_number, name });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+            const passed = process.env.RESOLVE_RESULT === 'success' && process.env.UNITY_RESULT === 'success';
+            await github.rest.issues.addLabels({
+              ...context.repo, issue_number, labels: [passed ? 'tests-passing' : 'tests-failing']
+            });

@@ -71,6 +71,7 @@ nav:
       - "HL · HoloLens 1 con MRTK": bonus/hl-hololens-mrtk.md
   - Apéndices:
       - Preparar el entorno: apendices/setup-entorno.md
+      - Licencias y cuentas: apendices/licencias.md
       - Calendario sugerido: apendices/calendario-sugerido.md
       - Hardware alternativo: apendices/hardware-alternativo.md
       - Uso de IA: apendices/uso-de-ia.md
