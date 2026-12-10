@@ -20,8 +20,16 @@ al repositorio principal.
 
 El plan establece ramas `student/<usuario-github>/<modulo-id>` en el repositorio
 de la edición, sin forks, y un PR a `main` con etiqueta `module:<id>`.
-El procedimiento operativo se validará con M1 antes de habilitar entregas.
-Incluye el registro de IA y las evidencias de validación cuando correspondan.
+Ese PR **no se mergea**: permanece abierto como registro de la entrega, con
+los tests del último commit y las validaciones correspondientes. Al cerrar
+el semestre se cierra sin merge. Las contribuciones al libro, en cambio,
+sí se revisan e incorporan a `main` mediante PR.
+
+No envíes entregas, evidencias personales ni solicitudes de ayuda al repositorio
+público del libro: utiliza el repositorio privado de la edición. Incluye el
+registro de IA y las evidencias de validación cuando correspondan.
+Los labels `validated:device` y `validated:demo` los aplica el ayudante;
+no los asignes tú. El flujo se comprobará con M1 antes de habilitar entregas.
 
 ## Commits y revisión
 
