@@ -1,14 +1,5 @@
 # M1 — Nivelación Unity + XRI Simulator
 
-!!! warning "Piloto en construcción"
-    Este tutorial es un borrador para revisión. Las escenas del starter y de la solución
-    están generadas y los ocho tests automatizados pasan sobre la solución.
-    La comprobación interactiva inicial fue reportada como correcta.
-    La app de macOS con IL2CPP también fue comprobada.
-    El piloto de CI positivo/negativo se validó con un runner temporal en Mac.
-    Faltan publicación y revisión docente del tutorial y el flujo de entrega. El módulo aún no está publicado
-    como actividad aprobada para estudiantes.
-
 !!! info "Metadatos"
     - **Nivel:** básico
     - **Duración estimada:** 60 minutos, con herramientas y paquetes descargados
@@ -62,7 +53,7 @@ Pipeline en esa versión del editor, configura **Active Input Handling** como
 **Input System Package (New)** y usa las versiones siguientes. El starter ya
 incluye los paquetes y samples para dedicar la hora a la configuración.
 
-| Paquete | Versión del piloto |
+| Paquete | Versión fijada |
 |---|---|
 | XR Interaction Toolkit | 3.3.2 |
 | Input System | 1.20.1 |
@@ -149,7 +140,7 @@ instanciación automática desde Project Settings.
 En el cubo conserva el Box Collider como collider normal, añade **Rigidbody**
 con gravedad y sin Is Kinematic inicialmente, y añade **XR Grab Interactable**.
 Asigna el Interaction Manager y comprueba la compatibilidad de interaction layers.
-Para el piloto, usa movimiento **Kinematic** del grab y un Attach Ease In Time de 0.
+En esta actividad, usa movimiento **Kinematic** del grab y un Attach Ease In Time de 0.
 La opción de movimiento durante grab no es lo mismo que dejar el Rigidbody
 cinemático permanentemente antes de seleccionar el objeto.
 
