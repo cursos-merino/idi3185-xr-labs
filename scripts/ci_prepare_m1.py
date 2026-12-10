@@ -15,7 +15,7 @@ def main():
     tests = args.canonical_tests.resolve()
     version = project / 'ProjectSettings/ProjectVersion.txt'
     if not version.is_file() or 'm_EditorVersion: 6000.3.30f1' not in version.read_text():
-        raise SystemExit('M1 requires Unity 6000.3.30f1.')
+        raise SystemExit('M1 requiere Unity 6000.3.30f1 (revisa ProjectSettings/ProjectVersion.txt).')
     manifest = json.loads((project / 'Packages/manifest.json').read_text())['dependencies']
     lock = json.loads((project / 'Packages/packages-lock.json').read_text())['dependencies']
     for name, version in {
@@ -24,13 +24,13 @@ def main():
         'com.unity.test-framework': '1.6.0',
     }.items():
         if manifest.get(name) != version or lock.get(name, {}).get('version') != version:
-            raise SystemExit(f'M1 package version must be pinned and resolved: {name} {version}')
+            raise SystemExit(f'El paquete debe estar fijado y resuelto en manifest y lockfile: {name} {version}')
     for relative in ['EditMode/M1SceneTests.cs', 'PlayMode/M1InteractionTests.cs']:
         if not (tests / relative).is_file():
-            raise SystemExit(f'Canonical M1 test source missing: {relative}')
+            raise SystemExit(f'Falta el test canónico de M1 en la base: {relative}')
     destination = project / 'Assets/Tests/M1'
     if destination.is_symlink():
-        raise SystemExit('The M1 test directory must not be a symlink.')
+        raise SystemExit('La carpeta de tests de M1 no puede ser un enlace simbólico.')
     if destination.exists():
         shutil.rmtree(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)

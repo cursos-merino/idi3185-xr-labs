@@ -30,17 +30,17 @@ def main():
                 continue
             result = case.get('result', '')
             if name in outcomes and outcomes[name] != result:
-                raise SystemExit(f'Contradictory results for {name}')
+                raise SystemExit(f'Resultados contradictorios para {name}')
             outcomes[name] = result
     if set(outcomes) != EXPECTED:
         missing = sorted(EXPECTED - set(outcomes))
         unexpected = sorted(set(outcomes) - EXPECTED)
-        raise SystemExit(f'Expected the complete 8-test M1 suite. Missing: {missing}; unexpected: {unexpected}')
+        raise SystemExit(f'Se esperaba la suite completa de 8 tests de M1. Faltan: {missing}; inesperados: {unexpected}')
     for name, result in sorted(outcomes.items()):
         print(f'{name}: {result}')
     if any(result not in ('Passed', 'Success') for result in outcomes.values()):
-        raise SystemExit('M1 tests did not all pass.')
-    print('Verified 6 EditMode and 2 PlayMode tests passing.')
+        raise SystemExit('No pasaron todos los tests de M1.')
+    print('Verificados 6 tests EditMode y 2 PlayMode aprobados.')
 
 
 if __name__ == '__main__':
