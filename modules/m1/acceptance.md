@@ -33,8 +33,9 @@ de ayudantes autorizados. Este criterio no usa `validated:device`.
 
 ## Registro de IA — 1 punto
 
-El archivo `ai-log.md` debe estar presente y no vacío. La comprobación automática
-no reemplaza que el estudiante comprenda y pueda explicar lo que entregó.
+El archivo `ai-log.md` debe estar presente y no vacío. Si falta o está vacío,
+se descuenta solo este punto: los tests se preparan y ejecutan igualmente.
+La comprobación automática no reemplaza que el estudiante comprenda y pueda explicar lo que entregó.
 
 ## Entrega
 

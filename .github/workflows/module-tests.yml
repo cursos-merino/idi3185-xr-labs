@@ -79,6 +79,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Evaluar el punto del registro de IA
+        # The AI log is worth one point and must never block the Unity tests.
+        continue-on-error: true
+        run: >-
+          python .ci-base/scripts/ci_score_ai_log.py modules/m1/starter/ai-log.md
+          --output test-results/ci-m1/ai-log-score.json
       - name: Preparar tests y comprobar entrega
         run: >-
           python .ci-base/scripts/ci_prepare_m1.py

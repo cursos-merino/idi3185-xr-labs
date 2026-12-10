@@ -11,6 +11,10 @@ al proyecto viven en `Assets/Tests/M1`; conserva sus `.meta` generados por Unity
 La selección manual usada por el test automatizado no valida las teclas del
 simulador: el checkpoint B debe demostrarlo ante el ayudante.
 
+`ai-log.md` se evalúa por separado: presente y no vacío suma 1 punto; ausente
+o vacío suma 0. Su ausencia no impide preparar ni ejecutar los ocho tests.
+El resultado de ese criterio se guarda en `ai-log-score.json`.
+
 En ejecución batch sin ventana, los tests crean dispositivos Input System de
 teclado y mouse cuando no existen. El HUD del sample necesita resolver esas
 teclas al iniciar. Se mantienen el simulador y sus errores activos; no se

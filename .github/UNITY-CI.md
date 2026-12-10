@@ -18,7 +18,8 @@ Solo el piloto M1 está implementado; otros módulos aún no tienen ruta de CI.
 ## Qué verifica
 
 1. Un único label `module:m1` y una rama compatible.
-2. Editor y paquetes fijados, lockfile y registro de IA no vacío.
+2. Editor y paquetes fijados y lockfile. El registro de IA tiene un puntaje
+   independiente de 0 o 1: su ausencia no bloquea los tests.
 3. Tests canónicos tomados del commit base del PR, copiados al proyecto entregado.
 4. Libera SDKs ajenos a M1 e imágenes Docker sin uso en la VM temporal y exige
    25 GiB libres antes de descargar Unity. Comprueba la imagen

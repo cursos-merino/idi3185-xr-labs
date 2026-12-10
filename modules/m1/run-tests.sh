@@ -9,6 +9,9 @@ if [[ ! -x "$unity_editor" || ! -f "$project_path/ProjectSettings/ProjectVersion
 fi
 result_root="$project_path/test-results/M1"
 mkdir -p "$result_root"
+# Scored before the suites, as in CI, so a failing suite still records this criterion.
+python3 "$module_root/../../scripts/ci_score_ai_log.py" "$project_path/ai-log.md" \
+  --output "$result_root/ai-log-score.json"
 for test_mode in EditMode PlayMode; do
   result_file="$result_root/$test_mode.xml"
   rm -f "$result_file"
@@ -43,12 +46,4 @@ if int(sys.argv[2]) != 0 or any(c.get('result') not in ('Passed', 'Success') for
 print(f"Passed {len(cases)} tests: {p}")
 PYTHON
 done
-python3 - "$project_path/ai-log.md" <<'PYTHON'
-import sys
-from pathlib import Path
-p = Path(sys.argv[1])
-if not p.is_file() or not p.read_text().strip():
-    raise SystemExit(f"Missing or empty AI assistance record: {p}")
-print('ai-log.md is present and non-empty.')
-PYTHON
 echo 'M1 automated checks passed. The simulator demo still requires a lab assistant.'

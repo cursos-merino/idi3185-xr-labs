@@ -249,4 +249,7 @@ qué usaste o descartaste y cómo verificaste el resultado.
 | `ai-log.md` presente y no vacío | 1 | Automática |
 | **Total** | **10** | |
 
+El registro de IA se evalúa independientemente: si falta o está vacío, pierde
+solo su punto. Los tests de estructura y comportamiento se ejecutan igualmente.
+
 No se exige visor real ni cuestionario SUS/NASA-TLX.

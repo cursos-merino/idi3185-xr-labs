@@ -11,8 +11,10 @@ Pendientes de implementación en la etapa posterior al piloto M1:
 
 ## Helpers del CI de M1
 
-- `ci_prepare_m1.py`: comprueba versión, paquetes y registro de IA, y coloca
-  los tests canónicos de la base en el proyecto entregado.
+- `ci_prepare_m1.py`: comprueba versión y paquetes, y coloca los tests
+  canónicos de la base en el proyecto entregado.
+- `ci_score_ai_log.py`: asigna 0 o 1 punto al registro `ai-log.md` y guarda
+  el resultado en JSON. Nunca bloquea la ejecución de los tests.
 - `ci_verify_m1_results.py`: exige la suite completa de ocho tests y rechaza
   XML ausente, resultados parciales, contradictorios o fallidos.
 

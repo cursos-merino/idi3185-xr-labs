@@ -25,9 +25,6 @@ def main():
     }.items():
         if manifest.get(name) != version or lock.get(name, {}).get('version') != version:
             raise SystemExit(f'M1 package version must be pinned and resolved: {name} {version}')
-    record = project / 'ai-log.md'
-    if not record.is_file() or not record.read_text().strip():
-        raise SystemExit('Missing or empty ai-log.md in the submitted M1 project.')
     for relative in ['EditMode/M1SceneTests.cs', 'PlayMode/M1InteractionTests.cs']:
         if not (tests / relative).is_file():
             raise SystemExit(f'Canonical M1 test source missing: {relative}')
@@ -38,7 +35,7 @@ def main():
         shutil.rmtree(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(tests, destination)
-    print('Canonical M1 tests staged; editor, packages and ai-log.md checked.')
+    print('Tests canónicos de M1 preparados; editor y paquetes comprobados.')
 
 
 if __name__ == '__main__':
