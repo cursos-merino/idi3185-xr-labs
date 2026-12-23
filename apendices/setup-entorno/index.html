@@ -16,7 +16,7 @@
         <link rel="prev" href="../../bonus/hl-hololens-mrtk/">
       
       
-        <link rel="next" href="../calendario-sugerido/">
+        <link rel="next" href="../licencias/">
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -1103,6 +1103,8 @@
       
         
       
+        
+      
     
     
     
@@ -1226,6 +1228,29 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Licencias y cuentas
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -1405,8 +1430,11 @@
 <h1 id="preparar-el-entorno">Preparar el entorno<a class="headerlink" href="#preparar-el-entorno" title="Permanent link">&para;</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Configuración Unity pendiente de validar</p>
-<p>La versión exacta de Unity 6 LTS y las versiones de paquetes se fijarán
-con el piloto M1. <code>unity-template/</code> todavía no es un proyecto Unity válido.</p>
+<p>Se está preparando M1 con Unity 6.3 LTS <strong>6000.3.30f1</strong>, Editor Apple Silicon.
+<code>unity-template/</code> ya tiene la configuración base generada por el editor,
+los paquetes resueltos y la compilación inicial comprobada. La escena XR
+y el funcionamiento del simulador siguen pendientes de validar.
+La matriz completa se confirmará con el piloto antes de habilitar entregas.</p>
 </div>
 <h2 id="herramientas-previstas">Herramientas previstas<a class="headerlink" href="#herramientas-previstas" title="Permanent link">&para;</a></h2>
 <table>
@@ -1449,10 +1477,20 @@ con el piloto M1. <code>unity-template/</code> todavía no es un proyecto Unity 
 </table>
 <p>El piloto documentará la instalación reproducible, los paquetes y la ejecución
 de tests. No instales versiones de paquetes al azar para compensar errores.
-El acceso de licencia a PolySpatial debe confirmarse antes de preparar la ruta MR.</p>
+Unity Personal permite comenzar M0, M1 y los bloques VR y AR. La ruta MR en
+Vision Pro depende de la validación de la licencia y del modo PolySpatial.
+Solicita Unity Student en la semana 1 siguiendo el apéndice de
+<a href="../licencias/">licencias y cuentas</a>, sin esperar al bloque MR.</p>
+<p>El Mac propio no es obligatorio para cursar MR: la compilación e instalación
+en los visores del laboratorio se coordinará con el ayudante en el Mac del curso.
+Si dispones de Mac propio para desarrollo visionOS, necesitas Apple Silicon
+con el Editor correspondiente y Xcode. El piloto y las pruebas del bloque MR
+fijarán las versiones antes de publicar instrucciones de compilación.</p>
 <h2 id="accede-al-repositorio">Accede al repositorio<a class="headerlink" href="#accede-al-repositorio" title="Permanent link">&para;</a></h2>
-<p>Una vez que recibas acceso a la edición del curso, clona su URL e identifica
-la rama de trabajo indicada por el equipo docente. No se utilizan forks.</p>
+<p>Una vez que recibas acceso al repositorio privado de la edición del curso,
+clona su URL. Al comenzar cada módulo, crea desde <code>main</code> una rama
+<code>student/&lt;usuario-github&gt;/&lt;modulo-id&gt;</code>. No se utilizan forks ni se trabaja
+sobre el repositorio público para entregar actividades.</p>
 <p>El equipo constructor trabaja sobre <code>idi3185-xr-labs</code>; las soluciones se
 mantienen por separado en <code>idi3185-xr-labs-solutions</code>.</p>
 <h2 id="preparacion-del-libro-para-colaboradores">Preparación del libro para colaboradores<a class="headerlink" href="#preparacion-del-libro-para-colaboradores" title="Permanent link">&para;</a></h2>

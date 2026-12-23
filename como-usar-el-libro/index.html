@@ -359,6 +359,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rubricas-del-preludio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rúbricas del preludio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#entrega-y-solicita-apoyo" class="md-nav__link">
     <span class="md-ellipsis">
       Entrega y solicita apoyo
@@ -1179,6 +1188,8 @@
       
         
       
+        
+      
     
     
     
@@ -1228,6 +1239,29 @@
   
   <span class="md-ellipsis">
     Preparar el entorno
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apendices/licencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Licencias y cuentas
     
   </span>
   
@@ -1391,6 +1425,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rubricas-del-preludio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rúbricas del preludio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#entrega-y-solicita-apoyo" class="md-nav__link">
     <span class="md-ellipsis">
       Entrega y solicita apoyo
@@ -1444,15 +1487,72 @@ preguntaste, lo que utilizaste y cómo lo verificaste en <code>ai-log.md</code>.
 de un bloque VR, AR o MR cuenten en su totalidad, debes realizar al menos una
 validación en un dispositivo real de ese bloque. Coordina su uso con el ayudante.
 Los cuestionarios se aplicarán donde la experiencia perceptual sea evaluable.</p>
-<p>La aplicación de la rúbrica a M0/M1 y el registro de validaciones entre módulos
-están pendientes de precisión docente; no hay cálculo automático de notas activo.</p>
+<p>El ayudante registra la validación aplicando <code>validated:device</code> al PR del módulo.
+Una validación del bloque permite sumar los 2 puntos de este criterio en cada
+módulo aprobado de ese bloque, incluidos los entregados anteriormente. Sin esa
+validación, esos 2 puntos no se suman; el resto de la rúbrica no cambia.
+El registro solo cuenta si el label fue aplicado por un ayudante autorizado.</p>
+<h2 id="rubricas-del-preludio">Rúbricas del preludio<a class="headerlink" href="#rubricas-del-preludio" title="Permanent link">&para;</a></h2>
+<p>M0 y M1 se realizan en el computador y no requieren validación en un visor
+ni cuestionarios de los bloques.</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Criterio</th>
+<th>Puntos</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>Tests pasando: bug corregido</td>
+<td>6</td>
+<td>Tests automatizados</td>
+</tr>
+<tr>
+<td>M0</td>
+<td>Calidad del registro de uso de IA</td>
+<td>4</td>
+<td>Revisión del ayudante</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Tests pasando: estructura del proyecto</td>
+<td>6</td>
+<td>Tests automatizados</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Demo del checkpoint B en XR Device Simulator</td>
+<td>3</td>
+<td>Label <code>validated:demo</code> aplicado por el ayudante</td>
+</tr>
+<tr>
+<td>M1</td>
+<td><code>ai-log.md</code> presente y no vacío</td>
+<td>1</td>
+<td>Comprobación automática</td>
+</tr>
+</tbody>
+</table>
+<p>En M1 debes demostrar que puedes mover el rig, lanzar un raycast desde el
+controlador virtual y agarrar el cubo. El dashboard y los tests de módulos
+todavía no están implementados; esta tabla describe los criterios aprobados.</p>
 <h2 id="entrega-y-solicita-apoyo">Entrega y solicita apoyo<a class="headerlink" href="#entrega-y-solicita-apoyo" title="Permanent link">&para;</a></h2>
-<p>El plan establece ramas <code>student/&lt;usuario-github&gt;/&lt;modulo-id&gt;</code> y PRs a <code>main</code>
-con la etiqueta <code>module:&lt;id&gt;</code>. El procedimiento operativo y la revisión de CI se
-validarán con el piloto M1 antes de habilitar entregas.</p>
+<p>Trabaja en el <strong>repositorio privado de la edición</strong> que indique el equipo
+docente, con nombre <code>idi3185-xr-labs-&lt;año&gt;-&lt;semestre&gt;</code>. El repositorio público
+es la plantilla del libro y no recibe entregas de estudiantes.</p>
+<p>Crea <code>student/&lt;usuario-github&gt;/&lt;modulo-id&gt;</code> desde <code>main</code> al comenzar el módulo
+y abre un PR a <code>main</code> con la etiqueta <code>module:&lt;id&gt;</code>. <strong>El PR no se mergea</strong>:
+permanece abierto como registro de tu entrega, con los resultados de CI y las
+validaciones. Al cerrar el semestre, se cierra sin merge. El flujo completo
+se probará con M1 antes de habilitar entregas.</p>
 <p>Si te bloqueas, revisa <a href="../apendices/troubleshooting/">resolución de problemas</a>,
-consulta al ayudante o abre un Issue en el repositorio. Como último recurso,
-solicita acceso a la solución mediante el template correspondiente.</p>
+consulta al ayudante o abre un Issue en el repositorio privado de la edición.
+Las solicitudes de acceso a soluciones también se hacen allí mediante el
+template correspondiente.</p>
 <p>Las soluciones y notas internas se mantienen en un repositorio privado separado.</p>
 
 
