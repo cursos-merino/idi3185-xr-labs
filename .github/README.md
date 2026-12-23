@@ -7,8 +7,9 @@ permisos de escritura para publicar.
 
 Después de un build correcto en `main`, el job de publicación usa
 `mkdocs gh-deploy --force --strict` para actualizar exclusivamente `gh-pages`.
-Los tests de módulos Unity y los builds de Releases se configurarán en sus
-etapas correspondientes; todavía no hay validación automática de entregas.
+El [workflow del piloto M1](UNITY-CI.md) está preparado, con activación de
+licencia y prueba real en GitHub aún pendientes. Los builds de M1 se generan
+localmente desde la solución privada; su publicación en Releases sigue pendiente.
 
 ## GitHub Pages
 
@@ -20,6 +21,10 @@ de publicación. No se requiere un token personal almacenado como secreto.
 
 ## Pendientes
 
-- Validar con M1 el flujo de entregas y la aplicación de rúbricas.
+- Configurar y validar la activación de Unity para CI.
+- Probar un PR de entrega positivo y otro negativo en un repo privado de prueba.
+- Publicar el build y completar la revisión docente del piloto.
 
-No hay templates de entrega ni labels automáticos activos hasta el piloto M1.
+Los templates de Issues y PR están preparados. En la edición privada deben
+crearse los labels; `module-tests.yml` gestiona `tests-passing`/`tests-failing`
+cuando el flujo esté habilitado. No aplica labels de validación manual.

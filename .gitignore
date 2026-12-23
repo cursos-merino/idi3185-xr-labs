@@ -30,6 +30,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 site/
+test-results/
 # Editor and local credentials
 .DS_Store
 .idea/

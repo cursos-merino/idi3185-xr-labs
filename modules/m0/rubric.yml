@@ -1,0 +1,12 @@
+module_id: M0
+title: Desarrollo asistido por IA en XR
+total_points: 10
+criteria:
+  - id: tests_passing
+    description: Bug corregido y todos los tests del módulo pasando
+    points: 6
+    automated: true
+  - id: ai_log_quality
+    description: Qué se preguntó, qué se usó y descartó, y cómo se verificó lo generado
+    points: 4
+    automated: false

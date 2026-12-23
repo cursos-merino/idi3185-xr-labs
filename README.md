@@ -3,9 +3,13 @@
 Libro de laboratorios prácticos de VR, AR y MR del curso IDI 3185 de la
 Pontificia Universidad Católica de Chile (DILAB-UC).
 
-**Estado:** infraestructura inicial. Hay un índice navegable de 21 módulos;
-los proyectos Unity, tutoriales completos, tests y builds siguen pendientes.
-El siguiente entregable es el piloto M1, sujeto a revisión del profesor.
+**Estado:** infraestructura inicial y piloto M1 en preparación. Hay un índice
+navegable de 21 módulos, una base Unity importada y código/tests del piloto.
+Las escenas ya están generadas y los ocho tests de la solución pasan; la
+comprobación interactiva inicial fue reportada como correcta. La app de macOS con
+IL2CPP también fue comprobada. CI positivo/negativo del piloto se validó con un
+runner temporal en el Mac; la publicación sigue pendiente. M1 requiere revisión
+del profesor antes de replicar el patrón.
 
 ## Ver el libro localmente
 

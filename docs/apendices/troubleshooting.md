@@ -27,4 +27,12 @@ y los enlaces o páginas que menciona.
 
 Revisa el módulo, pregunta al ayudante y, si hace falta, abre un Issue que
 incluya módulo, entorno, resultado esperado, resultado observado y error.
-Solicita la solución con el template específico solo después de intentarlo.
+Usa el repositorio privado de la edición para esas consultas y para solicitar
+la solución, con el template específico, después de intentarlo.
+
+## La licencia de Unity no se activa o PolySpatial bloquea una opción
+
+Revisa [licencias y cuentas](licencias.md), confirma la cuenta activa en Unity
+Hub y avisa al ayudante. Conserva el mensaje exacto y las versiones del editor
+y del paquete. No asumas que un error de instalación demuestra una restricción
+de licencia. Mientras se resuelve, puedes avanzar en M0, M1, VR y AR con Personal.
